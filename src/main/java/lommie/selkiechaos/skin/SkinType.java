@@ -7,6 +7,7 @@ import lommie.selkiechaos.SelkieChaos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 
 import java.util.List;
 import java.util.Optional;
@@ -34,4 +35,5 @@ public abstract class SkinType {
 
     public abstract List<Power> getPowers(Optional<CompoundTag> additionalData);
     public abstract Optional<CompoundTag> defaultAdditionalData();
+    public abstract Item assocatedItem();
 }
