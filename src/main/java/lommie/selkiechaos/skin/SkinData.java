@@ -26,7 +26,7 @@ public record SkinData(Optional<UUID> player, SkinType skinType, Optional<Compou
             SkinData::new
     );
 
-    List<Power> getPowers(){
+    public List<Power> getPowers(){
         return skinType.getPowers(additionalData);
     }
 }

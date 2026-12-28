@@ -18,10 +18,20 @@ public abstract class SkinType {
             ).apply(skinTypeInstance,SkinType::fromId));
     public static StreamCodec<ByteBuf,SkinType> STREAM_CODEC = Identifier.STREAM_CODEC.map(SkinType::fromId,SkinType::getId);
 
-    static SkinType fromId(Identifier id) {
-        return SelkieChaos.SKIN_TYPES.get(id).orElseThrow().value();
+    private final Identifier id;
+
+    public SkinType(Identifier id) {
+        this.id = id;
     }
 
-    abstract Identifier getId();
-    abstract List<Power> getPowers(Optional<CompoundTag> additionalData);
+
+    public static SkinType fromId(Identifier id) {
+        return SelkieChaos.SKIN_TYPES.get(id).orElseThrow().value();
+    }
+    public Identifier getId() {
+        return this.id;
+    }
+
+    public abstract List<Power> getPowers(Optional<CompoundTag> additionalData);
+    public abstract Optional<CompoundTag> defaultAdditionalData();
 }

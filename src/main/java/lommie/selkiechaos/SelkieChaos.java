@@ -1,6 +1,9 @@
 package lommie.selkiechaos;
 
 import lommie.selkiechaos.blocks.ModBlocks;
+import lommie.selkiechaos.items.ModComponents;
+import lommie.selkiechaos.items.ModItems;
+import lommie.selkiechaos.skin.ModSkinTypes;
 import lommie.selkiechaos.skin.SkinType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
@@ -20,6 +23,9 @@ public class SelkieChaos implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.init();
+		ModComponents.init();
+		ModItems.init();
+		ModSkinTypes.init();
 	}
 
 	public static Identifier id(String path) {
