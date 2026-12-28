@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "${modId}",
+  "version": "${version}",
+  "name": "${modName}",
+  "description": "${modDescription}",
+  "authors": [
+    "${authors}"
+  ],
+  "contributors": [
+    "${contributors}"
+  ],
+  "contact": {
+    "homepage": "${homepage}",
+    "issues": "${issues}",
+    "sources": "${sources}"
+  },
+  "license": "${licenses}",
+  "icon": "assets/${modId}/icon.png",
+  "depends": {
+    "minecraft": ">=${minecraftVersion}",
+    "fabricloader": ">=${fabricLoaderVersion}",
+    "fabric-api": ">=${fabricApiVersion}"
+  },
+  "suggests": {
+  },
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "lommie.selkiechaos.SelkieChaos"
+    ],
+    "client": [
+      "lommie.selkiechaos.client.SelkieChaosClient"
+    ],
+    "fabric-datagen": [
+      "lommie.selkiechaos.client.SelkieChaosDataGenerator"
+    ]
+  },
+  "mixins": [
+    "${modId}.mixins.json",
+    {
+      "config": "${modId}.client.mixins.json",
+      "environment": "client"
+    }
+  ]
+}
