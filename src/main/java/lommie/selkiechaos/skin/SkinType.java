@@ -19,10 +19,12 @@ public abstract class SkinType {
             ).apply(skinTypeInstance,SkinType::fromId));
     public static StreamCodec<ByteBuf,SkinType> STREAM_CODEC = Identifier.STREAM_CODEC.map(SkinType::fromId,SkinType::getId);
 
+    private final int rawId;
     private final Identifier id;
 
     public SkinType(Identifier id) {
         this.id = id;
+        this.rawId = SelkieChaos.SKIN_TYPES.size();
     }
 
 
@@ -31,6 +33,9 @@ public abstract class SkinType {
     }
     public Identifier getId() {
         return this.id;
+    }
+    public int getRawId() {
+        return this.rawId;
     }
 
     public abstract List<Power> getPowers(Optional<CompoundTag> additionalData);

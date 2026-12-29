@@ -38,4 +38,8 @@ public class SkinBlockEntity extends BlockEntity {
         super.collectImplicitComponents(components);
         components.set(ModComponents.SKIN_DATA,data);
     }
+
+    public SkinData getSkinData(){
+        return data;
+    }
 }

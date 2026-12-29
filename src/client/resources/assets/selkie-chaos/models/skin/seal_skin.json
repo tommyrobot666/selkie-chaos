@@ -2,8 +2,8 @@
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "seal_skin",
-		"particle": "seal_skin"
+		"0": "selkie-chaos:block/seal_skin",
+		"particle": "selkie-chaos:block/seal_skin"
 	},
 	"elements": [
 		{

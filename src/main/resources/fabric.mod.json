@@ -33,7 +33,7 @@
       "lommie.selkiechaos.client.SelkieChaosClient"
     ],
     "fabric-datagen": [
-      "lommie.selkiechaos.client.SelkieChaosDataGenerator"
+      "lommie.selkiechaos.client.datagen.SelkieChaosDataGenerator"
     ]
   },
   "mixins": [
