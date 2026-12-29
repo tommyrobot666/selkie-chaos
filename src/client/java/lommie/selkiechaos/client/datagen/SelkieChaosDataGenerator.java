@@ -8,5 +8,6 @@ public class SelkieChaosDataGenerator implements DataGeneratorEntrypoint {
 	public void onInitializeDataGenerator(FabricDataGenerator f) {
 		FabricDataGenerator.Pack pack = f.createPack();
 		pack.addProvider(ModelProvider::new);
+		pack.addProvider(TranslationProvider::new);
 	}
 }
