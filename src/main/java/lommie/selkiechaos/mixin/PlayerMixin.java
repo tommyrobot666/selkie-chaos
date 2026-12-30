@@ -41,4 +41,12 @@ public class PlayerMixin implements SkinContainer {
         }
         return original;
     }
+
+    @ModifyExpressionValue(method = "getDestroySpeed", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;onGround()Z", ordinal = 0))
+    boolean underwaterMiner2(boolean original){
+        if (this.selkie_chaos$getPowers().contains(ModPowers.UNDERWATER_MINING)){
+            return true;
+        }
+        return original;
+    }
 }

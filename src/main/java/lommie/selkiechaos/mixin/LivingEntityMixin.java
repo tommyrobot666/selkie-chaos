@@ -1,5 +1,6 @@
 package lommie.selkiechaos.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import lommie.selkiechaos.skin.ModPowers;
 import lommie.selkiechaos.skin.SkinContainer;
@@ -8,7 +9,6 @@ import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
@@ -21,10 +21,11 @@ public class LivingEntityMixin {
         }
     }
 
-    @Inject(method = "travelInWater", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getAttributeValue(Lnet/minecraft/core/Holder;)D", ordinal = 0, shift = At.Shift.BEFORE))
-    void swimmFaster(Vec3 input, double baseGravity, boolean isFalling, double oldY, CallbackInfo ci, @Local(name = "slowDown", ordinal = 0) double slowDown){
+    @ModifyExpressionValue(method = "travelInWater", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;", ordinal = 0))
+    Vec3 swimmFaster(Vec3 original){
         if (this instanceof SkinContainer player && player.selkie_chaos$getPowers().contains(ModPowers.MORE_SWIM_SPEED)) {
-            slowDown = 177f;
+            return original.multiply(1.09,1.07,1.09);
         }
+        return original;
     }
 }

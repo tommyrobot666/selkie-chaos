@@ -13,7 +13,7 @@ public class LocalPlayerMixin {
     @Inject(method = "getWaterVision", at = @At("HEAD"), cancellable = true)
     void seeUnderwater(CallbackInfoReturnable<Float> cir){
         if (((SkinContainer) this).selkie_chaos$getPowers().contains(ModPowers.UNDERWATER_VISION)){
-            cir.setReturnValue(0f);
+            cir.setReturnValue(10f);
             cir.cancel();
         }
     }

@@ -13,10 +13,10 @@ A long description of your mod, including
 - New structures to find chest with stolen animal skin
 - New chest with stolen animal skin
 - Animal skins
-    - Seal (Selkie) [done]
-    - idk
-    - idk2
-- Powers from equipped skin [started]
+    - Seal (Selkie) [almost done]
+    - wolf or fox pelt
+    - bird
+- Powers from equipped skin [started] [done for selkie]
 - New RenderLayer
 - Animal skins can be placed [check]
 - Animal skins are bound to a single player who is the only one that can use that skin [done]
