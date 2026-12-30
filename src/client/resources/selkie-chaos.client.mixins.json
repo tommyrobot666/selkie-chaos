@@ -3,7 +3,7 @@
 	"package": "lommie.selkiechaos.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ExampleClientMixin"
+		"LocalPlayerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

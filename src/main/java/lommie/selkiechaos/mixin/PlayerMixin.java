@@ -1,11 +1,14 @@
 package lommie.selkiechaos.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import lommie.selkiechaos.skin.ModPowers;
 import lommie.selkiechaos.skin.Power;
 import lommie.selkiechaos.skin.SkinContainer;
 import lommie.selkiechaos.skin.SkinData;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.List;
 
@@ -31,4 +34,11 @@ public class PlayerMixin implements SkinContainer {
         return selkie_chaos$powers;
     }
 
+    @ModifyExpressionValue(method = "getDestroySpeed", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;getValue()D", ordinal = 0))
+    double underwaterMiner(double original){
+        if (this.selkie_chaos$getPowers().contains(ModPowers.UNDERWATER_MINING)){
+            return 2;
+        }
+        return original;
+    }
 }

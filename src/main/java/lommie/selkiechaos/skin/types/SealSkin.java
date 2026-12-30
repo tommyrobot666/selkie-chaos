@@ -18,7 +18,10 @@ public class SealSkin extends SkinType {
 
     @Override
     public List<Power> getPowers(Optional<CompoundTag> additionalData) {
-        return List.of(ModPowers.BREATH_UNDERWATER);
+        return List.of(ModPowers.BREATH_UNDERWATER,
+                ModPowers.MORE_SWIM_SPEED,
+                ModPowers.UNDERWATER_VISION,
+                ModPowers.UNDERWATER_MINING);
     }
 
     @Override
