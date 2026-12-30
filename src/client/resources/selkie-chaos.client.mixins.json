@@ -3,7 +3,9 @@
 	"package": "lommie.selkiechaos.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"LocalPlayerMixin"
+		"LocalPlayerMixin",
+		"HumanoidRenderStateMixin",
+		"AvatarRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

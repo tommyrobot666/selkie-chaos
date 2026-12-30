@@ -24,7 +24,11 @@ public class PlayerMixin implements SkinContainer {
     public SkinData selkie_chaos$equipSkin(SkinData newSkin){
         SkinData oldSkin = selkie_chaos$equippedSkin;
         selkie_chaos$equippedSkin = newSkin;
-        selkie_chaos$powers = newSkin.getPowers();
+        if (newSkin == null) {
+            selkie_chaos$powers = List.of();
+        } else {
+            selkie_chaos$powers = newSkin.getPowers();
+        }
         return oldSkin;
     }
 

@@ -41,4 +41,7 @@ public abstract class SkinType {
     public abstract List<Power> getPowers(Optional<CompoundTag> additionalData);
     public abstract Optional<CompoundTag> defaultAdditionalData();
     public abstract Item assocatedItem();
+    public String getSkinLooksVariant(Optional<CompoundTag> additionalData) {
+        return "";
+    }
 }

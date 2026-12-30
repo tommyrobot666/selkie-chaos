@@ -17,7 +17,7 @@ A long description of your mod, including
     - wolf or fox pelt
     - bird
 - Powers from equipped skin [started] [done for selkie]
-- New RenderLayer
+- New RenderLayer [done]
 - Animal skins can be placed [check]
 - Animal skins are bound to a single player who is the only one that can use that skin [done]
 

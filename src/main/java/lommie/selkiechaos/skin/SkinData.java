@@ -33,4 +33,8 @@ public record SkinData(Optional<UUID> player, SkinType skinType, Optional<Compou
     public SkinData withOwner(UUID player) {
         return new SkinData(Optional.of(player),skinType,additionalData);
     }
+
+    public String getSkinLooksVariant(){
+        return skinType.getSkinLooksVariant(additionalData).toLowerCase();
+    }
 }
