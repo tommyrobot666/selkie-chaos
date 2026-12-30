@@ -19,7 +19,7 @@ A long description of your mod, including
 - Powers from equipped skin [started]
 - New RenderLayer
 - Animal skins can be placed [check]
-- Animal skins are bound to a single player who is the only one that can use that skin
+- Animal skins are bound to a single player who is the only one that can use that skin [done]
 
 `path/to/config/files` if you have them
 

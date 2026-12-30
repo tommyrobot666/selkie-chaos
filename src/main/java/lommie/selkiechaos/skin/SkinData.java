@@ -29,4 +29,8 @@ public record SkinData(Optional<UUID> player, SkinType skinType, Optional<Compou
     public List<Power> getPowers(){
         return skinType.getPowers(additionalData);
     }
+
+    public SkinData withOwner(UUID player) {
+        return new SkinData(Optional.of(player),skinType,additionalData);
+    }
 }
