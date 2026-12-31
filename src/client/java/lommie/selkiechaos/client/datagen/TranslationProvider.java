@@ -15,7 +15,7 @@ public class TranslationProvider extends FabricLanguageProvider {
     @Override
     public void generateTranslations(HolderLookup.Provider rl, TranslationBuilder tb) {
         tb.add(ModItems.SEAL_SKIN, "Seal Skin");
-        tb.add("item.lore.selkie-chaos.skin_owner","Owner: %s");
+        tb.add("item.lore.selkie-chaos.skin_owner","Owner: ");
         tb.add("item.message.selkie-chaos.skin_owner","The abandoned animal skin has found a new owner");
         tb.add("item.message.selkie-chaos.not_skin_owner","THIS IS NOT YOURS!");
     }

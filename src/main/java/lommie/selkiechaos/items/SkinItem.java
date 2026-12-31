@@ -20,6 +20,7 @@ import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Optional;
@@ -28,7 +29,17 @@ import java.util.function.Consumer;
 
 public class SkinItem extends BlockItem {
     public SkinItem(Properties p, SkinType skinType) {
-        super(ModBlocks.SKIN_BLOCK,p.component(ModComponents.SKIN_DATA,new SkinData(Optional.empty(),skinType,skinType.defaultAdditionalData())).stacksTo(16));
+        super(ModBlocks.SKIN_BLOCK,p.component(ModComponents.SKIN_DATA,new SkinData(Optional.empty(),skinType,skinType.defaultAdditionalData())).stacksTo(1));
+    }
+
+    public static ItemStack makeItem(SkinData data, Component playerName, ItemStack stack) {
+        if (!playerName.getString(1).isEmpty()) {
+            stack.set(DataComponents.LORE, new ItemLore(List.of(
+                    Component.translatable("item.lore.selkie-chaos.skin_owner").append(playerName)
+            )));
+        }
+        stack.set(ModComponents.SKIN_DATA,data);
+        return stack;
     }
 
     @Override
@@ -40,10 +51,7 @@ public class SkinItem extends BlockItem {
         Optional<UUID> owner = skinData.player();
         if (owner.isEmpty()){
             // not claimed
-            stack.set(DataComponents.LORE, new ItemLore(List.of(
-                    Component.translatable("item.lore.selkie-chaos.skin_owner",player.getDisplayName())
-            )));
-            stack.set(ModComponents.SKIN_DATA,skinData.withOwner(player.getUUID()));
+            stack = makeItem(skinData.withOwner(player.getUUID()),player.getDisplayName(),stack);
             if (level.isClientSide()) {
                 player.sendSystemMessage(
                         Component.translatable("item.message.selkie-chaos.skin_owner").withColor(TextColor.GREEN)
@@ -56,10 +64,7 @@ public class SkinItem extends BlockItem {
             SkinData oldSkin = skinContainer.selkie_chaos$equipSkin(skinData);
             if (oldSkin != null){
                 ItemStack newStack = oldSkin.skinType().assocatedItem().getDefaultInstance();
-                newStack.set(ModComponents.SKIN_DATA,oldSkin);
-                newStack.set(DataComponents.LORE, new ItemLore(List.of(
-                        Component.translatable("item.lore.selkie-chaos.skin_owner",player.getDisplayName())
-                )));
+                newStack = makeItem(oldSkin,player.getDisplayName(),newStack);
                 player.addItem(newStack);
             }
             stack.shrink(1);
