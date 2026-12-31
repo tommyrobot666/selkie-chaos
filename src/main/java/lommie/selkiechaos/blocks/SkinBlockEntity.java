@@ -68,4 +68,8 @@ public class SkinBlockEntity extends BlockEntity {
     public ItemStack makeItem() {
         return SkinItem.makeItem(data,playerName,data.skinType().assocatedItem().getDefaultInstance());
     }
+
+    public Component getPlayerName() {
+        return playerName;
+    }
 }
