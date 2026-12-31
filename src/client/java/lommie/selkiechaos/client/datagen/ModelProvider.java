@@ -28,7 +28,7 @@ public class ModelProvider extends FabricModelProvider {
                                 .select(1,BlockModelGenerators.plainVariant(
                                         SelkieChaos.id("skin/seal_skin")
                                 ))
-                        )
+                        ).with(BlockModelGenerators.ROTATION_FACING)
         );
     }
 
