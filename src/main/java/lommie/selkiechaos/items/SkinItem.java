@@ -23,8 +23,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class SkinItem extends BlockItem {
+    private final SkinType skinType;
+
     public SkinItem(Properties p, SkinType skinType) {
         super(ModBlocks.SKIN_BLOCK,p.component(ModComponents.SKIN_DATA,new SkinData(Optional.empty(),skinType,skinType.additionalData())).stacksTo(1));
+        this.skinType = skinType;
     }
 
     public static ItemStack makeItem(SkinData data, Component playerName, ItemStack stack) {
@@ -85,5 +88,12 @@ public class SkinItem extends BlockItem {
         } else {
             return use(context.getLevel(),context.getPlayer(),context.getHand());
         }
+    }
+
+    @Override
+    public ItemStack getDefaultInstance() {
+        ItemStack stack = super.getDefaultInstance();
+        stack.set(ModComponents.SKIN_DATA,new SkinData(Optional.empty(),skinType,skinType.additionalData()));
+        return stack;
     }
 }

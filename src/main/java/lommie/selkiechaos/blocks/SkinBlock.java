@@ -34,12 +34,12 @@ public class SkinBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(SKIN_TYPE_ID, BlockStateProperties.FACING);
+        builder.add(SKIN_TYPE_ID, BlockStateProperties.HORIZONTAL_FACING);
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(SKIN_TYPE_ID,context.getItemInHand().get(ModComponents.SKIN_DATA).skinType().getRawId()).setValue(BlockStateProperties.FACING, context.getNearestLookingDirection());
+        return this.defaultBlockState().setValue(SKIN_TYPE_ID,context.getItemInHand().get(ModComponents.SKIN_DATA).skinType().getRawId()).setValue(BlockStateProperties.HORIZONTAL_FACING, context.getHorizontalDirection());
     }
 
     @Override

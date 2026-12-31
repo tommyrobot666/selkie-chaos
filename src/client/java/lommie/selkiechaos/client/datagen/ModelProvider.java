@@ -10,7 +10,10 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.renderer.block.dispatch.Variant;
 
 public class ModelProvider extends FabricModelProvider {
     public ModelProvider(FabricPackOutput output) {
@@ -28,12 +31,17 @@ public class ModelProvider extends FabricModelProvider {
                                 .select(1,BlockModelGenerators.plainVariant(
                                         SelkieChaos.id("skin/seal_skin")
                                 ))
-                        ).with(BlockModelGenerators.ROTATION_FACING)
+                        ).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING)
+        );
+        g.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(ModBlocks.CHEST, BlockModelGenerators.variant(new Variant(SelkieChaos.id("block/chest"))))
+                        .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING)
         );
     }
 
     @Override
     public void generateItemModels(ItemModelGenerators g) {
         g.createFlatItemModel(ModItems.SEAL_SKIN, ModelTemplates.FLAT_ITEM);
+        g.itemModelOutput.accept(ModItems.CHEST, ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.CHEST)));
     }
 }
