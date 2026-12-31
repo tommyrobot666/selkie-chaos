@@ -2,12 +2,7 @@
   "layers": {
     "humanoid": [
       {
-        "texture": "minecraft:iron"
-      }
-    ],
-    "humanoid_leggings": [
-      {
-        "texture": "minecraft:iron"
+        "texture": "minecraft:spotted_seal_skin"
       }
     ]
   }
