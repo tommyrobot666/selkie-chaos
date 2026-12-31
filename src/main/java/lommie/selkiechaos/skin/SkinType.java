@@ -39,19 +39,11 @@ public abstract class SkinType {
     public int getRawId() {
         return this.rawId;
     }
-    public ItemStack lootItem(){
-        ItemStack stack = assocatedItem().getDefaultInstance();
-        stack.set(ModComponents.SKIN_DATA, new SkinData(Optional.empty(),this,randomAdditionalData()));
-        return stack;
-    }
 
     public abstract List<Power> getPowers(Optional<CompoundTag> additionalData);
-    /// Generic instance
-    public abstract Optional<CompoundTag> defaultAdditionalData();
+    public abstract Optional<CompoundTag> additionalData();
     public abstract Item assocatedItem();
     public String getSkinLooksVariant(Optional<CompoundTag> additionalData) {
         return "";
     }
-    /// Found as loot
-    public abstract Optional<CompoundTag> randomAdditionalData();
 }

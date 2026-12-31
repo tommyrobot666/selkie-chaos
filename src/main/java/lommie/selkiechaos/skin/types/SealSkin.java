@@ -6,12 +6,15 @@ import lommie.selkiechaos.skin.Power;
 import lommie.selkiechaos.skin.SkinType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 
 import java.util.List;
 import java.util.Optional;
 
 public class SealSkin extends SkinType {
+    public static String SPOTS_KEY = "spots";
+
     public SealSkin(Identifier id) {
         super(id);
     }
@@ -25,8 +28,14 @@ public class SealSkin extends SkinType {
     }
 
     @Override
-    public Optional<CompoundTag> defaultAdditionalData() {
-        return Optional.empty();
+    public Optional<CompoundTag> additionalData() {
+        CompoundTag tag = new CompoundTag();
+        if (RandomSource.create().nextBoolean()){
+            tag.putBoolean(SPOTS_KEY,true);
+        } else {
+            tag.putBoolean(SPOTS_KEY,false);
+        }
+        return Optional.of(tag);
     }
 
     @Override
@@ -35,7 +44,10 @@ public class SealSkin extends SkinType {
     }
 
     @Override
-    public Optional<CompoundTag> randomAdditionalData() {
-        return Optional.empty();
+    public String getSkinLooksVariant(Optional<CompoundTag> additionalData) {
+        if (additionalData.orElseThrow().getBoolean(SPOTS_KEY).orElseThrow()){
+            return "spotted_";
+        }
+        return "";
     }
 }
