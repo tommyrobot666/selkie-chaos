@@ -13,7 +13,7 @@ A long description of your mod, including
 - New structures to find chest with stolen animal skin
 - New chest with stolen animal skin [done]
 - Animal skins
-    - Seal (Selkie) [almost done]
+    - Seal (Selkie) [done]
     - wolf or fox pelt
     - bird
 - Powers from equipped skin [started] [done for selkie]
