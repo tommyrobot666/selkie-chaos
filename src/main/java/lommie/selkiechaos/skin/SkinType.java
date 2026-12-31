@@ -4,10 +4,12 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import lommie.selkiechaos.SelkieChaos;
+import lommie.selkiechaos.items.ModComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 import java.util.Optional;
@@ -37,11 +39,19 @@ public abstract class SkinType {
     public int getRawId() {
         return this.rawId;
     }
+    public ItemStack lootItem(){
+        ItemStack stack = assocatedItem().getDefaultInstance();
+        stack.set(ModComponents.SKIN_DATA, new SkinData(Optional.empty(),this,randomAdditionalData()));
+        return stack;
+    }
 
     public abstract List<Power> getPowers(Optional<CompoundTag> additionalData);
+    /// Generic instance
     public abstract Optional<CompoundTag> defaultAdditionalData();
     public abstract Item assocatedItem();
     public String getSkinLooksVariant(Optional<CompoundTag> additionalData) {
         return "";
     }
+    /// Found as loot
+    public abstract Optional<CompoundTag> randomAdditionalData();
 }

@@ -2,6 +2,7 @@ package lommie.selkiechaos.blocks;
 
 import lommie.selkiechaos.items.ModComponents;
 import lommie.selkiechaos.items.SkinItem;
+import lommie.selkiechaos.skin.ModSkinTypes;
 import lommie.selkiechaos.skin.SkinData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
@@ -17,9 +18,10 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.List;
+import java.util.Optional;
 
 public class SkinBlockEntity extends BlockEntity {
-    private SkinData data;
+    private SkinData data = new SkinData(Optional.empty(), ModSkinTypes.SEAL,Optional.empty());
     private Component playerName = Component.empty();
 
     public SkinBlockEntity(BlockPos worldPosition, BlockState blockState) {

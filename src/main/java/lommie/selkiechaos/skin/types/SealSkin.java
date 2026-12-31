@@ -33,4 +33,9 @@ public class SealSkin extends SkinType {
     public Item assocatedItem() {
         return ModItems.SEAL_SKIN;
     }
+
+    @Override
+    public Optional<CompoundTag> randomAdditionalData() {
+        return Optional.empty();
+    }
 }

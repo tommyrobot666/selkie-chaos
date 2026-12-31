@@ -18,5 +18,6 @@ public class TranslationProvider extends FabricLanguageProvider {
         tb.add("item.lore.selkie-chaos.skin_owner","Owner: ");
         tb.add("item.message.selkie-chaos.skin_owner","The abandoned animal skin has found a new owner");
         tb.add("item.message.selkie-chaos.not_skin_owner","THIS IS NOT YOURS!");
+        tb.add("group.selkie-chaos.tab","Selkie Chaos!");
     }
 }
